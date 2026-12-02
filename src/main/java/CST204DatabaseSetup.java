@@ -7,7 +7,7 @@ import java.sql.Statement;
 
 /** Creates a fresh classroom practice database if one does not already exist. */
 public final class CST204DatabaseSetup {
-    public static final String DB_FILE = "CARDEALERSHIP";
+    public static final String DB_FILE = "CARDEALERSHIP.db";
     public static final String JDBC_URL = "jdbc:sqlite:" + DB_FILE;
 
     private CST204DatabaseSetup() { }
