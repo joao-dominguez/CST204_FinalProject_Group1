@@ -10,6 +10,7 @@ public class CST204ReadOnly {
         try {
             CST204DatabaseSetup.ensureDatabase();
             String readOnlyUrl = "jdbc:sqlite:file:" + CST204DatabaseSetup.DB_FILE + "?mode=ro";
+            System.out.println("Connection to CARDEALERSHIP.db: " + readOnlyUrl);
             try (Connection conn = DriverManager.getConnection(readOnlyUrl);
                  Statement stmt = conn.createStatement()) {
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM VEHICLE")) {
