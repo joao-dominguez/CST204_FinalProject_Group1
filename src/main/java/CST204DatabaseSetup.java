@@ -14,17 +14,22 @@ public final class CST204DatabaseSetup {
 
     public static void ensureDatabase() throws SQLException {
         try (Connection conn = DriverManager.getConnection(JDBC_URL)) {
+            System.out.println("Create VEHICLE table if it does not already exist. Changed made by Joao Dominguez.");
             try (Statement stmt = conn.createStatement()) {
                 stmt.executeUpdate("""
                     CREATE TABLE IF NOT EXISTS VEHICLE (
                         VehicleID TEXT PRIMARY KEY,
+                        Make TEXT NOT NULL,
                         Model TEXT NOT NULL,
-                        Condition TEXT NOT NULL,
+                        Year INTEGER NOT NULL CHECK (Year > 1885),
                         Price INTEGER NOT NULL CHECK (Price > 0),
-                        Availability TEXT NOT NULL
-                            CHECK (Availability IN ('Available', 'Sold'))
-                    )
-                    """);
+                        FuelType TEXT,
+                        Chassis TEXT,
+                        Purpose TEXT,
+                        Condition TEXT NOT NULL
+                    );
+                    
+            """);
             }
 
             int count;
@@ -34,20 +39,22 @@ public final class CST204DatabaseSetup {
             }
 
             if (count == 0) {
-                String sql = "INSERT INTO VEHICLE (VehicleID, Model, Condition, Price, Availability) "
-                           + "VALUES (?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO VEHICLE (VehicleID, Price, Make, Model, Year, FuelType, Chassis, Purpose, Condition) "
+                           + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
                     String[][] seeds = {
-                        {"V101", "RAV4", "Used", "28000", "Available"},
-                        {"V102", "Civic", "Used", "22000", "Available"},
-                        {"V103", "Corolla", "New", "31000", "Available"}
+                        {"V001", "14000", "Toyota", "Corolla", "2026", "Petrol", "Sedan:", "Personal", "New"},
                     };
                     for (String[] row : seeds) {
                         ps.setString(1, row[0]);
-                        ps.setString(2, row[1]);
+                        ps.setInt(2, Integer.parseInt(row[1]));
                         ps.setString(3, row[2]);
-                        ps.setInt(4, Integer.parseInt(row[3]));
+                        ps.setString(4, row[3]);
                         ps.setString(5, row[4]);
+                        ps.setString(6, row[5]);
+                        ps.setString(7, row[6]);
+                        ps.setString(8, row[7]);
+                        ps.setString(9, row[8]);
                         ps.executeUpdate();
                     }
                 }
