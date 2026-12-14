@@ -62,7 +62,7 @@ public class CST204CRUD {
             ps.setString(1, "V900");
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    System.out.printf("  %s | %d %s %s (%s) | $%,.2f%n",
+                    System.out.printf("%s | %d %s %s (%s) | $%,.2f%n",
                         rs.getString("VehicleID"),
                         rs.getInt("Year"),
                         rs.getString("Make"),

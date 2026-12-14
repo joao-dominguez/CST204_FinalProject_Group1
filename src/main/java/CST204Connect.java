@@ -13,7 +13,7 @@ public class CST204Connect {
             // Connect to the database and search for used vehicles under $30,000.
             try (Connection conn = DriverManager.getConnection(CST204DatabaseSetup.JDBC_URL);
                  PreparedStatement ps = conn.prepareStatement(
-                     "SELECT VehicleID, Model, Price FROM VEHICLE "
+                     "SELECT VehicleID, Make, Condition, Price FROM VEHICLE "
                      + "WHERE Condition = ? AND Price < ? ORDER BY Price")) {
 
                 ps.setString(1, "Used");
@@ -23,9 +23,10 @@ public class CST204Connect {
 
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
-                        System.out.printf("%s | %s | $%,d%n",
+                        System.out.printf("%s | %s | %s | $%,d%n",
                             rs.getString("VehicleID"),
-                            rs.getString("Model"),
+                            rs.getString("Make"),
+                            rs.getString("Condition"),
                             rs.getInt("Price"));
                     }
                 }

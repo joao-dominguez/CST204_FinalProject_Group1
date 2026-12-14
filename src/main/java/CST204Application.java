@@ -17,7 +17,7 @@ public class CST204Application {
             // 1 User's application options
             System.out.println("\nSelect an option to run:");
             System.out.println("  1. Read-Only Database Connection.");
-            System.out.println("  2. Search Used Vehicles < $30,000.");
+            System.out.println("  2. Search Vechicles by Condition and Price.");
             System.out.println("  3. Update and Delete a Test Vehicle.");
             System.out.println("  4. Exit");
             System.out.print("Enter your choice (1-4): ");
@@ -27,11 +27,12 @@ public class CST204Application {
 
             switch (choice) {
                 case "1":
-                    CST204ReadOnly.main(new String[0]); // Read Table Entities
+                    CST204Retrieve.main(new String[0]); // Read Table Entities
                     break;
 
                 case "2":
                     CST204Connect.main(new String[0]); // Search Used Vehicles < $30,000
+                    CST204Retrieve.main(new String[1]); // Search New Vehicles < $20,000
                     break;
 
                 case "3":
